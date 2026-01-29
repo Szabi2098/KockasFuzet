@@ -34,7 +34,7 @@ namespace KockasFuzet.Views
             Console.OutputEncoding = System.Text.Encoding.UTF8;
 
             Console.WriteLine("┌──────────┬──────────────────────────────────────────────────┬──────────────────────────────────────────────────────────────┐");
-            Console.WriteLine("│ RövidNév │                       Név                        │            Ügyfélszolgálat                                   │");
+            Console.WriteLine("│ RövidNév │                       Név                        │                         Ügyfélszolgálat                      │");
             Console.WriteLine("│          │                                                  │                  Cím                   |       Telefon       │");
             Console.WriteLine("├──────────┼──────────────────────────────────────────────────┼────────────────────────────────────────┬─────────────────────┤");
 

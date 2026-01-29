@@ -28,13 +28,15 @@ namespace KockasFuzet
             //    new Szolgaltato("def", "Def Bt.", "9101 Budapest, Petőfi Sándor utca 3.")
             //};
             #endregion
-            new SzolgaltatoView().ShowSzolgaltato(szolgaltatok[0]);
+            Console.WriteLine();
+            // new SzolgaltatoView().ShowSzolgaltato(szolgaltatok[0]);
             new SzolgaltatoView().ShowSzolgaltatoList(szolgaltatok);
+            Console.WriteLine();
 
-            new SzolgaltatasView().ShowSzolgaltatas(szolgaltatasok[0]);
+            // new SzolgaltatasView().ShowSzolgaltatas(szolgaltatasok[0]);
             new SzolgaltatasView().ShowSzolgaltatasList(szolgaltatasok);
-
-            new SzamlaView().ShowSzamla(szamlak[0]);
+            Console.WriteLine();
+            // new SzamlaView().ShowSzamla(szamlak[0]);
             new SzamlaView().ShowSzamlaList(szamlak);
 
         }
