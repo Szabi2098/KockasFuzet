@@ -1,19 +1,24 @@
-﻿using KockasFuzet.Models;
+﻿using KockasFuzet.Controllers;
+using KockasFuzet.Models;
+using KockasFuzet.Models;
+using KockasFuzet.Views;
+using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
-using KockasFuzet.Views;
-using KockasFuzet.Controllers;
-using KockasFuzet.Models;
 
 namespace KockasFuzet
 {
     internal class Program
     {
-        static void Main()
+        public static void Main()
         {
+            MySqlConnection conn = new MySqlConnection();
+            conn.ConnectionString = "server=localhost;user=root;password=;database=kockasfuzet;";
+
             Console.OutputEncoding = System.Text.Encoding.UTF8;
 
             List<Szolgaltato> szolgaltatok = new SzolgaltatoController().GetSzolgaltatoList();
@@ -38,6 +43,10 @@ namespace KockasFuzet
             Console.WriteLine();
             // new SzamlaView().ShowSzamla(szamlak[0]);
             new SzamlaView().ShowSzamlaList(szamlak);
+
+            new SzolgaltatoController().NewSzolgaltato();
+
+
 
         }
     }
