@@ -1,11 +1,12 @@
-﻿using KockasFuzet.Models;
+﻿using KockasFuzet;
+using KockasFuzet.Models;
+using KockasFuzet.Views;
 using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using KockasFuzet;
 
 namespace KockasFuzet.Controllers
 {
@@ -36,8 +37,13 @@ namespace KockasFuzet.Controllers
 
         }
 
-        public void NewSzolgaltato()
+        public static void NewSzolgaltato()
         {
+            Console.Clear();
+            List<Szolgaltato> szolgaltatok = new SzolgaltatoController().GetSzolgaltatoList();
+            new SzolgaltatoView().ShowSzolgaltatoList(szolgaltatok);
+            Console.WriteLine();
+
             MySqlConnection conn = new MySqlConnection();
             conn.ConnectionString = "server=localhost;user=root;password=;database=kockasfuzet;";
 
@@ -49,7 +55,7 @@ namespace KockasFuzet.Controllers
             string ugyfelsz = Console.ReadLine();
 
             conn.Open();
-            string insertSql = "INSERT INTO szolgaltaok VALUES (@RovidNev,@Nev,@Ugyfelszolgalat)";
+            string insertSql = "INSERT INTO szolgaltato VALUES (@RovidNev,@Nev,@Ugyfelszolgalat)";
             MySqlCommand insertcmd = new MySqlCommand(insertSql, conn);
             insertcmd.Parameters.AddWithValue("@RovidNev", rovidnev);
             insertcmd.Parameters.AddWithValue("@Nev", nev);
@@ -63,8 +69,9 @@ namespace KockasFuzet.Controllers
 
         }
 
-        public void UpdateSzolgaltato()
+        public static void UpdateSzolgaltato()
         {
+            #region asd
             //MySqlConnection conn = new MySqlConnection();
             //conn.ConnectionString = "server=localhost;user=root;password=;database=kockasfuzet;";
 
@@ -95,8 +102,12 @@ namespace KockasFuzet.Controllers
             //Console.WriteLine(valasz);
 
             //Program.Main();
+            #endregion
 
-
+            Console.Clear();
+            List<Szolgaltato> szolgaltatok = new SzolgaltatoController().GetSzolgaltatoList();
+            new SzolgaltatoView().ShowSzolgaltatoList(szolgaltatok);
+            Console.WriteLine();
 
             MySqlConnection conn = new MySqlConnection("server=localhost;user=root;password=;database=kockasfuzet;");
 
@@ -159,8 +170,13 @@ namespace KockasFuzet.Controllers
 
         }
 
-        public void DeleteSzolgaltato()
+        public static void DeleteSzolgaltato()
         {
+            Console.Clear();
+            List<Szolgaltato> szolgaltatok = new SzolgaltatoController().GetSzolgaltatoList();
+            new SzolgaltatoView().ShowSzolgaltatoList(szolgaltatok);
+            Console.WriteLine();
+
             MySqlConnection conn = new MySqlConnection();
             conn.ConnectionString = "server=localhost;user=root;password=;database=kockasfuzet; ";
 
