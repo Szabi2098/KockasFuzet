@@ -41,7 +41,49 @@ namespace KockasFuzet.Controllers
             }
         }
 
-        public static void NewSzamla()
+        public Szamla GetSzamlaById(int id)
+        {
+            MySqlConnection conn = new MySqlConnection("server=localhost;user=root;password=;database=kockasfuzet;");
+
+            conn.Open();
+
+            string selectSql = @"SELECT szolgaltatasazon,szolgaltatasrovid,tol,ig,osszeg,hatarido,befizetve,megjegyzes FROM szamla WHERE id = @Id";
+
+            MySqlCommand selectCmd = new MySqlCommand(selectSql, conn);
+            selectCmd.Parameters.AddWithValue("@Id", id);
+
+            MySqlDataReader reader = selectCmd.ExecuteReader();
+
+            reader.Read();
+            int szolgaltatasAzon = reader.GetInt32("szolgaltatasazon");
+            string szolgaltatasRovid = reader.GetString("szolgaltatasrovid");
+            DateTime Tol = reader.GetDateTime("tol");
+            DateTime Ig = reader.GetDateTime("ig");
+            int Osszeg = reader.GetInt32("osszeg");
+            DateTime Hatarido = reader.GetDateTime("hatarido");
+            DateTime Befizetve = reader.GetDateTime("befizetve");
+            string Megjegyzes = reader.GetString("megjegyzes");
+
+            
+
+            Szamla eredmeny = new Szamla
+            {
+                Id = id,
+                SzolgaltatasAzon = reader.GetInt32("szolgaltatasazon"),
+                SzolgaltatasRovid = reader.GetString("szolgaltatasrovid"),
+                Tol = reader.GetDateTime("tol"),
+                Ig = reader.GetDateTime("ig"),
+                Osszeg = reader.GetInt32("osszeg"),
+                Hataridio = reader.GetDateTime("hatarido"),
+                Befizetve = reader.GetDateTime("befizetve"),
+                Megjegyzes = reader.GetString("megjegyzes")
+            };
+            reader.Close();
+            return eredmeny;
+
+        }
+
+        public void NewSzamla()
         {
             Console.Clear();
             List<Szamla> szamlak = new SzamlaController().GetSzamlaList();
@@ -171,7 +213,7 @@ namespace KockasFuzet.Controllers
 
         }
 
-        public static void UpdateSzamla()
+        public void UpdateSzamla()
         {
             Console.Clear();
             List<Szamla> szamlak = new SzamlaController().GetSzamlaList();
@@ -201,11 +243,11 @@ namespace KockasFuzet.Controllers
                 return;
             }
 
-            string currAzon = reader.GetString("szolgaltatasazon");
+            int currAzon = reader.GetInt32("szolgaltatasazon");
             string currRovid = reader.GetString("szolgaltatasrovid");
             DateTime currTol = reader.GetDateTime("tol");
             DateTime currIg = reader.GetDateTime("ig");
-            decimal currOsszeg = reader.GetDecimal("osszeg");
+            int currOsszeg = reader.GetInt32("osszeg");
             DateTime currHatarido = reader.GetDateTime("hatarido");
             DateTime currBefizetve = reader.GetDateTime("befizetve");
             string currMegjegyzes = reader.GetString("megjegyzes");
@@ -214,9 +256,8 @@ namespace KockasFuzet.Controllers
 
             // Új értékek bekérése
             Console.WriteLine($"Új szolgáltatás azonosító ({currAzon}):");
-            string szolgaltatasazon = Console.ReadLine();
-            if (string.IsNullOrWhiteSpace(szolgaltatasazon))
-                szolgaltatasazon = currAzon;
+            string szolgaltatasazonInp = Console.ReadLine();
+            int szolgaltatasazon = string.IsNullOrWhiteSpace(szolgaltatasazonInp) ? currAzon : int.Parse(szolgaltatasazonInp);
 
             Console.WriteLine($"Új szolgáltatás rövid név ({currRovid}):");
             string szolgaltatasrovid = Console.ReadLine();
@@ -233,7 +274,7 @@ namespace KockasFuzet.Controllers
 
             Console.WriteLine($"Új összeg ({currOsszeg}):");
             string osszegInput = Console.ReadLine();
-            decimal osszeg = string.IsNullOrWhiteSpace(osszegInput) ? currOsszeg : int.Parse(osszegInput);
+            int osszeg = string.IsNullOrWhiteSpace(osszegInput) ? currOsszeg : int.Parse(osszegInput);
 
             Console.WriteLine($"Új határidő ({currHatarido:yyyy-MM-dd}):");
             string hataridoInput = Console.ReadLine();
@@ -271,7 +312,7 @@ namespace KockasFuzet.Controllers
             Program.Main();
         }
 
-        public static void DeleteSzamla()
+        public void DeleteSzamla()
         {
             Console.Clear();
             List<Szamla> szamlak = new SzamlaController().GetSzamlaList();

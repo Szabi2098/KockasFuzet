@@ -16,6 +16,7 @@ namespace KockasFuzet
     {
         public static void Main()
         {
+            Console.Clear();
             MySqlConnection conn = new MySqlConnection();
             conn.ConnectionString = "server=localhost;user=root;password=;database=kockasfuzet;";
 
@@ -76,6 +77,7 @@ namespace KockasFuzet
             Console.WriteLine("1: Új Számla");
             Console.WriteLine("2: Számla Módosítása");
             Console.WriteLine("3: Számla Törlése");
+            Console.WriteLine("4: Számla By Id");
             Console.WriteLine("999: Kilépés");
             Console.WriteLine();
 
@@ -84,13 +86,18 @@ namespace KockasFuzet
             switch (input)
             {
                 case "1":
-                    SzamlaController.NewSzamla();
+                    new SzamlaController().NewSzamla();
                     break;
                 case "2":
-                    SzamlaController.UpdateSzamla();
+                    new SzamlaController().UpdateSzamla();
                     break;
                 case "3":
-                    SzamlaController.DeleteSzamla();
+                    new SzamlaController().DeleteSzamla();
+                    break;
+                case "4":
+                    Console.WriteLine("Adja meg a keresett számla Id-jét: ");
+                    int id = int.Parse(Console.ReadLine());
+                    new SzamlaView().ShowSzamla(new SzamlaController().GetSzamlaById(id));
                     break;
                 case "999":
                     Main();

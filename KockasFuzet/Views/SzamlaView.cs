@@ -21,6 +21,9 @@ namespace KockasFuzet.Views
             Console.WriteLine($"Befizetve: {szamla.Befizetve.ToString("yyyy-MM-dd")}");
             Console.WriteLine($"Megjegyzés: {szamla.Megjegyzes}");
             Console.WriteLine();
+
+            Console.ReadLine();
+            Program.Szamlak();
         }
 
         public void ShowSzamlaList(List<Szamla> szamlak)
